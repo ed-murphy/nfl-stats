@@ -52,6 +52,14 @@ Each script saves a PNG to `plots/`. Common options:
 | `19_sack_rates.py` | Sack rate by the defense vs sack rate allowed by the offense | |
 | `20_shotgun_trend.py` | Shotgun and no-huddle usage by season | |
 | `21_snap_counts.py` | Table of one team's snap counts by player and week, ordered by season total (Eagles by default) | `--team`, `--unit` |
+| `22_explosive_plays.py` | Explosive play rate (10+ yd runs, 20+ yd passes) on offense vs allowed on defense | |
+| `23_penalty_yards.py` | Net penalty yards per game, with flags committed and drawn | |
+| `24_elo_ratings.py` | **Model:** Elo ratings from final scores since 1999, backtested against the closing line, with next week's predictions | `--backtest-from` |
+| `25_power_ratings.py` | **Model:** ridge-regression offense/defense ratings adjusted for schedule, and next week's spreads vs the line | `--penalty` |
+| `26_turnover_margin.py` | Takeaways vs giveaways per game, with turnover-margin diagonals | |
+| `27_points_per_drive.py` | Points per drive scored by the offense vs allowed by the defense | |
+| `28_spread_win_probability.py` | **Model:** logistic fit of how often a favorite wins at each point spread | |
+| `29_playoff_odds.py` | **Model:** Monte Carlo of the rest of the season from the power ratings: division, playoff and #1-seed odds | `--sims`, `--noise`, `--penalty`, `--seed` |
 
 ## Layout
 
@@ -59,6 +67,7 @@ Each script saves a PNG to `plots/`. Common options:
 src/nflstats/
   data.py      cached loaders: load_pbp, load_schedules, load_snap_counts, load_teams, load_players
   plotting.py  shared plot style, colors, and helpers (team scatter, diverging bars, titles)
+  models.py    shared team-strength models (ridge power ratings)
   cli.py       shared command-line options
 scripts/       one script per stat
 data/          downloaded parquet files (git-ignored)
